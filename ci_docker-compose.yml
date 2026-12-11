@@ -14,6 +14,8 @@ services:
 
   go-api:
     image: ${DOCKERHUB_USERNAME}/project3-go-api:${IMAGE_TAG}
+    deploy:
+      replicas: 2
     networks:
       - project3-network
 

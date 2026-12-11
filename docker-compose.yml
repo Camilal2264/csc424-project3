@@ -17,6 +17,8 @@ services:
   go-api:
     build:
       context: ./go-api
+    deploy:
+      replicas: 2
     networks:
       - project3-network
 
