@@ -1,0 +1,34 @@
+services:
+  frontend:
+    image: ${DOCKERHUB_USERNAME}/project3-frontend:${IMAGE_TAG}
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+  dotnet-api:
+    image: ${DOCKERHUB_USERNAME}/project3-dotnet-api:${IMAGE_TAG}
+    networks:
+      - project3-network
+
+  go-api:
+    image: ${DOCKERHUB_USERNAME}/project3-go-api:${IMAGE_TAG}
+    networks:
+      - project3-network
+
+  nginx:
+    image: ${DOCKERHUB_USERNAME}/project3-nginx:${IMAGE_TAG}
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+networks:
+  project3-network:
+    name: project3-network
+    driver: bridge
