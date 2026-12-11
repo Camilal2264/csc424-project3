@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+  dotnet-api:
+    build:
+      context: ./dotnet-api
+    networks:
+      - project3-network
+
+  go-api:
+    build:
+      context: ./go-api
+    networks:
+      - project3-network
+
+  nginx:
+    build:
+      context: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+networks:
+  project3-network:
+    name: project3-network
+    driver: bridge
